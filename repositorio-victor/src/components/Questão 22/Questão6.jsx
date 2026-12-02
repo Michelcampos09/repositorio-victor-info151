@@ -1,28 +1,49 @@
 import { useState } from "react";
 
 export default function Questao6() {
-  const [tarefas, setTarefas] = useState([{
-    id: Date.now(), texto: ''
-  }])
+  const [tarefas, setTarefas] = useState([
+    {
+      id: Date.now(),
+      texto: "Bruh",
+    },
+  ]);
+
+  const [tarefa, setTarefa] = useState("");
+
   const add = (e) => {
-    e.preventDefault()
-    if(!tarefa.texto.trim()){
-        return
+    if (!tarefa.trim()) {
+      return;
     }
-        setTarefas([...tarefas, tarefas.texto])
-  }
+    setTarefas([
+      ...tarefas,
+      {
+        id: Date.now(),
+        texto: tarefa.trim(),
+      },
+    ]);
+    setTarefa("");
+  };
+
+  const deletar = (id) => {
+    setTarefas(tarefas.filter((item) => item.id !== id));
+  };
   return (
     <div>
-        <input type="text"
-        value={tarefas.texto}
+      <input
+        type="text"
+        value={tarefa}
         placeholder="Tarefa:"
         onChange={(e) => {
-            setTarefas({...tarefas, texto: e.target.value})
-        }} />
-        <button onClick={add}>Adicionar</button>
+          setTarefa(e.target.value);
+        }}
+      />
+      <button onClick={add}>Adicionar</button>
       <ul>
         {tarefas.map((item) => (
-          <li key={item.id}>Texto: {item.texto}</li>
+          <div>
+            <li key={item.id}>Tarefa: {item.texto}</li>
+            <button onClick={() => deletar(item.id)}>Deletar</button>
+          </div>
         ))}
       </ul>
     </div>
