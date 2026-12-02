@@ -8,11 +8,10 @@ function App() {
   return (
     <div>
       {/* <Questao1 /> */}
-      {/* <Questao3/> */}
+      {/* <Questao3/>aa */}
       {/* <Questao4 /> */}
       {/* <Questao5/> */}
       {/* <Questao6/> */}
-      {/* <Questao9 /> */}
       <Questao9 />
     </div>
   );
