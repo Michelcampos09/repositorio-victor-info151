@@ -1,29 +1,52 @@
 import { useState } from "react";
 
-export default function Questao9() {
+export default function Questao10() {
   const [tarefas, setTarefas] = useState([
     {
       id: Date.now(),
       texto: "Valor para mudar",
     },
   ]);
-  const editar = (id) => {
-    const novoTexto = prompt("O que você quer mudar");
-    if (novoTexto) {
-      const tarefasAtualizadas = tarefas.map((item) =>
-        item.id === id ? { ...item, texto: novoTexto } : item,
-      );
-      setTarefas(tarefasAtualizadas);
-    }
+  const [editandoItemId, setEditandoItemId] = useState(null);
+  const [textoEditar, setTextoEditar] = useState("");
+  const editar = (item) => {
+    setEditandoItemId(item.id);
+    setTextoEditar(item.texto);
+  };
+  const salvar = (id) => {
+    setTarefas(
+      tarefas.map((item) =>
+        item.id === id ? { ...item, texto: textoEditar } : item,
+      ),
+    );
+    setEditandoItemId(null);
   };
   return (
     <div>
       <ul>
         {tarefas.map((item) => (
-          <div>
-            <li key={item.id}>{item.texto}</li>
-            <button onClick={() => editar(item.id)}>Editar</button>
-          </div>
+          <li key={item.id}>
+            {editandoItemId === item.id ? (
+              <>
+                <input
+                  type="text"
+                  value={textoEditar}
+                  onChange={(e) => {
+                    setTextoEditar(e.target.value);
+                  }}
+                />
+                <button onClick={() => salvar(item.id)}>Salvar</button>
+                <button onClick={() => setEditandoItemId(null)}>
+                  Cancelar
+                </button>
+              </>
+            ) : (
+              <>
+                {item.texto}
+                <button onClick={() => editar(item)}>Editar</button>
+              </>
+            )}
+          </li>
         ))}
       </ul>
     </div>
