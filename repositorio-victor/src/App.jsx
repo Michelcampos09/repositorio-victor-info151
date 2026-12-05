@@ -13,6 +13,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import H from "./aula0312/H.jsx";
 import D from "./aula0312/D.jsx";
 import L from "./aula0312/L.jsx";
+import ProjetoP from "./Projeto prático listamap2/ProjetoP.jsx";
 function App() {
   return (
     <div>
@@ -28,8 +29,8 @@ function App() {
       {/* <Questao13 /> */}
       {/* <Questao14 /> */}
       {/* <Lista1Q1 />*/}
-
-      <BrowserRouter>
+      <ProjetoP />
+      {/* <BrowserRouter>
         <div>
           <Link to="/">Home</Link>
           <Link to="/d">Pornhub</Link>
@@ -40,7 +41,7 @@ function App() {
           <Route path="/d" element={<D />} />
           <Route path="/*" element={<L />} />
         </Routes>
-      </BrowserRouter>
+      </BrowserRouter> */}
     </div>
     // / -> Página inicial; * -> Página de erro; arquivo -> Página comum, nem inicial e nem de erro
   );
