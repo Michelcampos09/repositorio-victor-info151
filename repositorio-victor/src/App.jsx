@@ -1,4 +1,5 @@
 // import Questao1 from './components/Questão 22/Questão1';
+import Erro from "./aula private marywanna/Erro.jsx";
 import Questao10 from "./components/Questão 22/Questão10";
 import Questao11 from "./components/Questão 22/Questão11";
 import Questao12 from "./components/Questão 22/Questão12";
@@ -13,35 +14,28 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import H from "./aula0312/H.jsx";
 import D from "./aula0312/D.jsx";
 import L from "./aula0312/L.jsx";
-import ProjetoP from "./Projeto prático listamap2/ProjetoP.jsx";
+// import ProjetoP from "./Projeto prático listamap2/ProjetoP.jsx";
+import Vicente from "./aula private marywanna/Vicente.jsx";
+import Maturana from "./aula private marywanna/Maturana.jsx";
+const produtos = [
+  { id: 1, nome: "Milho", preco: 10, cor: "blue" },
+  { id: 2, nome: "Manteiga", preco: 5, cor: "red" },
+  { id: 3, nome: "Bolo", preco: 27.99, cor: "brown" },
+];
 function App() {
   return (
     <div>
-      {/* <Questao1 /> */}
-      {/* <Questao3/> */}
-      {/* <Questao4 /> */}
-      {/* <Questao5/> */}
-      {/* <Questao6/> */}
-      {/* <Questao9 /> */}
-      {/* <Questao10 /> */}
-      {/* <Questao11 /> */}
-      {/* <Questao12 /> */}
-      {/* <Questao13 /> */}
-      {/* <Questao14 /> */}
-      {/* <Lista1Q1 />*/}
-      <ProjetoP />
-      {/* <BrowserRouter>
-        <div>
-          <Link to="/">Home</Link>
-          <Link to="/d">Pornhub</Link>
-          <Link to="/*"></Link>
-        </div>
+      <BrowserRouter>
+        <Link to="/">Lista de tarefas</Link>
+        <br />
+        <Link to="/maturana">Card de keke</Link>
+
         <Routes>
-          <Route path="/" element={<H />} />
-          <Route path="/d" element={<D />} />
-          <Route path="/*" element={<L />} />
+          <Route path="/" element={<Vicente />} />
+          <Route path="/maturana" element={<Maturana produtos={produtos} />} />
+          <Route path="*" element={<Erro />} />
         </Routes>
-      </BrowserRouter> */}
+      </BrowserRouter>
     </div>
     // / -> Página inicial; * -> Página de erro; arquivo -> Página comum, nem inicial e nem de erro
   );
